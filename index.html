@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Meta Tags -->
+  <title>ATS CV Generator | Generador de Currículums ATS-Friendly Gratis</title>
+  <meta name="description" content="Generador de currículums optimizados para sistemas ATS (Applicant Tracking System). Crea tu CV profesional gratis en formato A4 con exportación a PDF. Sin registro, sin recopilación de datos.">
+  <meta name="keywords" content="generador CV, currículum ATS, CV ATS-friendly, crear currículum gratis, resume builder, ATS resume, CV PDF, generador de CV online">
+  <meta name="author" content="MoyaJoseDev">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ats-cv-generator.vercel.app/">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ATS CV Generator | Generador de Currículums ATS-Friendly">
+  <meta property="og:description" content="Genera tu currículum optimizado para sistemas ATS gratis. Exporta a PDF con un solo clic. Sin registro, sin recopilación de datos.">
+  <meta property="og:url" content="https://ats-cv-generator.vercel.app/">
+  <meta property="og:site_name" content="ATS CV Generator">
+  <meta property="og:locale" content="es_ES">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ATS CV Generator | Generador de Currículums ATS-Friendly">
+  <meta name="twitter:description" content="Genera tu currículum optimizado para sistemas ATS gratis. Exporta a PDF con un solo clic.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%232563eb'/><text x='50' y='68' font-family='Arial,sans-serif' font-size='48' font-weight='bold' fill='white' text-anchor='middle'>CV</text></svg>">
+
+  <!-- Fonts & Libraries -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="app-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+        <polyline points="10 9 9 9 8 9"></polyline>
+      </svg>
+      <span id="app-name">ATS CV Generator</span>
+    </div>
+    <div class="header-right">
+      <a href="https://github.com/MoyaJoseDev" target="_blank" rel="noopener noreferrer" class="github-link" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+        </svg>
+      </a>
+      <div class="lang-selector">
+        <button class="lang-btn" id="lang-toggle" aria-label="Select language">
+          <span class="lang-flag" id="current-flag">🇪🇸</span>
+          <span id="current-lang-name">Español</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="lang-dropdown" id="lang-dropdown">
+          <div class="lang-option active" data-lang="es">
+            <span class="lang-flag">🇪🇸</span>
+            <span>Español</span>
+          </div>
+          <div class="lang-option" data-lang="en">
+            <span class="lang-flag">🇺🇸</span>
+            <span>English</span>
+          </div>
+          <div class="lang-option" data-lang="pt">
+            <span class="lang-flag">🇧🇷</span>
+            <span>Português</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <main class="app-layout">
+
+    <!-- Config Panel -->
+    <aside class="config-panel">
+
+      <!-- Sections -->
+      <div class="config-section">
+        <div class="config-title" id="sections-title">SECCIONES</div>
+        <div class="checkbox-group">
+          <div class="checkbox-item">
+            <input type="checkbox" id="section-profile" checked>
+            <label for="section-profile" id="label-profile">Perfil</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="section-experience" checked>
+            <label for="section-experience" id="label-experience">Experiencia</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="section-education" checked>
+            <label for="section-education" id="label-education">Educación</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="section-skills" checked>
+            <label for="section-skills" id="label-skills">Habilidades</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="section-languages">
+            <label for="section-languages" id="label-languages">Idiomas</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="section-certifications">
+            <label for="section-certifications" id="label-certifications">Certificaciones</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="section-projects">
+            <label for="section-projects" id="label-projects">Proyectos</label>
+          </div>
+        </div>
+      </div>
+
+      <hr class="config-divider">
+
+      <!-- Style -->
+      <div class="config-section">
+        <div class="config-title" id="style-title">ESTILO</div>
+        <div class="radio-group">
+          <div class="radio-item">
+            <input type="radio" id="style-professional" name="cv-style" value="professional" checked>
+            <label for="style-professional" id="label-professional">Profesional</label>
+          </div>
+          <div class="radio-item">
+            <input type="radio" id="style-modern" name="cv-style" value="modern">
+            <label for="style-modern" id="label-modern">Moderno</label>
+          </div>
+          <div class="radio-item">
+            <input type="radio" id="style-classic" name="cv-style" value="classic">
+            <label for="style-classic" id="label-classic">Clásico</label>
+          </div>
+        </div>
+      </div>
+
+      <hr class="config-divider">
+
+      <!-- Your CV - JSON Input -->
+      <div class="config-section">
+        <div class="config-title" id="yourcv-title">TU CV</div>
+        <div class="json-input-wrapper">
+          <textarea 
+            id="json-input" 
+            class="json-input" 
+            placeholder="Pega tu JSON aquí..."
+            spellcheck="false"
+          ></textarea>
+          <span class="json-error" id="json-error"></span>
+        </div>
+        <button class="btn btn-accent" id="btn-render" onclick="renderFromJSON()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span id="btn-render-text">Renderizar mi CV</span>
+        </button>
+      </div>
+
+      <hr class="config-divider">
+
+      <!-- Actions -->
+      <div class="actions-panel">
+        <button class="btn btn-outline" id="btn-copy" onclick="copyJSONFormat()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="btn-copy-text">Copiar formato JSON</span>
+        </button>
+        <button class="btn btn-primary" id="btn-download" onclick="downloadPDF()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="btn-download-text">Descargar PDF</span>
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- Preview Panel -->
+    <section class="preview-panel">
+      <div class="a4-container">
+        <div class="cv" id="cv-preview">
+          <!-- CV content rendered by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <span>ATS CV Generator</span>
+        </div>
+        <p class="footer-tagline" id="footer-tagline">Generador de currículums optimizados para sistemas ATS</p>
+      </div>
+
+      <div class="footer-section">
+        <h4 id="footer-privacy-title">Privacidad</h4>
+        <p id="footer-privacy-text">Este proyecto no almacena, recopila ni transmite ningún dato personal. Todo el procesamiento se realiza localmente en tu navegador. Los datos de tu currículum nunca salen de tu dispositivo, incluso cuando la página está alojada en un servidor.</p>
+      </div>
+
+      <div class="footer-section">
+        <h4 id="footer-terms-title">Términos y Condiciones</h4>
+        <div class="footer-terms">
+          <p id="footer-terms-text">Este工具a se proporciona "tal cual" sin garantías de ningún tipo. El usuario es responsable del contenido de su currículum.</p>
+          <div class="footer-term-item">
+            <strong id="footer-terms-acceptable">Uso Aceptable</strong>
+            <p id="footer-terms-acceptable-text">Esta herramienta está diseñada para uso personal y gratuito. Queda prohibido su uso comercial, redistribución o modificación con fines de lucro sin autorización previa.</p>
+          </div>
+          <div class="footer-term-item">
+            <strong id="footer-terms-data">Responsabilidad de Datos</strong>
+            <p id="footer-terms-data-text">El usuario es el único responsable de la veracidad y exactitud de la información ingresada en su currículum.</p>
+          </div>
+          <div class="footer-term-item">
+            <strong id="footer-terms-liability">Limitación de Responsabilidad</strong>
+            <p id="footer-terms-liability-text">El creador de esta herramienta no se hace responsable por pérdidas, daños o consecuencias derivadas del uso de esta aplicación.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p><span id="footer-copyright">© 2025 ATS CV Generator. Desarrollado con</span> <span class="heart">❤</span> <span id="footer-by">por</span> <a href="https://github.com/MoyaJoseDev" target="_blank" rel="noopener noreferrer">MoyaJoseDev</a></p>
+      <p class="footer-vibecoding" id="footer-powered-by">Vibecoding</p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
