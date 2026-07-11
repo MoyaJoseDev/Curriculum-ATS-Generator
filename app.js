@@ -293,7 +293,8 @@ function updateInterfaceTexts() {
   document.getElementById('footer-terms-data-text').textContent = t('footerTermsDataText');
   document.getElementById('footer-terms-liability').textContent = t('footerTermsLiability');
   document.getElementById('footer-terms-liability-text').textContent = t('footerTermsLiabilityText');
-  document.getElementById('footer-copyright').innerHTML = t('footerCopyright');
+  document.getElementById('footer-copyright').textContent = t('footerCopyright');
+  document.getElementById('footer-by').textContent = t('footerBy');
   document.getElementById('footer-powered-by').textContent = t('footerPoweredBy');
 }
 
