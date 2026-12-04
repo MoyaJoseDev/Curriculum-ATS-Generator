@@ -138,7 +138,7 @@ El deploy es automático con GitHub Actions (`.github/workflows/deploy-pages.yml
 2. El workflow instala dependencias, corre `typecheck`, tests y build con `BASE_PATH=/Curriculum-ATS-Generator/`.
 3. Publica `dist/` en GitHub Pages.
 
-Requisito de una sola vez en el repo: **Settings → Pages → Source: GitHub Actions**. El workflow ya define `pages: write` e `id-token: write`.
+El repo ya está configurado con **Settings → Pages → Source: GitHub Actions**. Si se recrea el repositorio, hay que volver a seleccionar esa opción una vez. El workflow define `pages: write` e `id-token: write`.
 
 Para probar el subpath localmente:
 
