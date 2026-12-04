@@ -1,0 +1,339 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moyajosedev.github.io/Curriculum-ATS-Generator/cv.schema.json",
+  "title": "ATS CV Generator - CV JSON v2",
+  "description": "Formato canonico de curriculum para ATS CV Generator. El parser es tolerante a alias y coerciones, pero este esquema describe el objeto canonico exportado.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "cvLanguage",
+    "personalInfo",
+    "experience",
+    "education",
+    "skills",
+    "languages",
+    "certifications",
+    "projects",
+    "sectionOrder",
+    "hiddenSections",
+    "design"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": {
+      "description": "Version del contrato de datos.",
+      "const": 2
+    },
+    "cvLanguage": {
+      "description": "Idioma del CV.",
+      "$ref": "#/$defs/locale"
+    },
+    "personalInfo": {
+      "description": "Datos de contacto y presentacion.",
+      "$ref": "#/$defs/personalInfo"
+    },
+    "profile": {
+      "description": "Resumen profesional en texto plano.",
+      "type": "string",
+      "maxLength": 5000
+    },
+    "experience": {
+      "description": "Experiencia laboral.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/experienceItem"
+      }
+    },
+    "education": {
+      "description": "Formacion academica.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/educationItem"
+      }
+    },
+    "skills": {
+      "description": "Aptitudes y tecnologias.",
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+        "type": "string"
+      }
+    },
+    "languages": {
+      "description": "Idiomas y niveles.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/languageItem"
+      }
+    },
+    "certifications": {
+      "description": "Certificaciones y credenciales.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/certificationItem"
+      }
+    },
+    "projects": {
+      "description": "Proyectos personales o profesionales.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/projectItem"
+      }
+    },
+    "sectionOrder": {
+      "description": "Orden canonico de las secciones; debe contener las siete secciones.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/sectionId"
+      }
+    },
+    "hiddenSections": {
+      "description": "Secciones que el usuario decidio ocultar.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/sectionId"
+      }
+    },
+    "design": {
+      "description": "Ajustes visuales del CV.",
+      "$ref": "#/$defs/design"
+    }
+  },
+  "definitions": {
+    "template": {
+      "type": "string",
+      "enum": ["professional", "modern", "classic"]
+    },
+    "density": {
+      "type": "string",
+      "enum": ["compact", "normal", "relaxed"]
+    },
+    "section": {
+      "type": "string",
+      "enum": [
+        "profile",
+        "experience",
+        "education",
+        "skills",
+        "languages",
+        "certifications",
+        "projects"
+      ]
+    }
+  },
+  "$defs": {
+    "locale": {
+      "type": "string",
+      "enum": ["es", "en", "pt"]
+    },
+    "sectionId": {
+      "type": "string",
+      "enum": [
+        "profile",
+        "experience",
+        "education",
+        "skills",
+        "languages",
+        "certifications",
+        "projects"
+      ]
+    },
+    "template": {
+      "type": "string",
+      "enum": ["professional", "modern", "classic"]
+    },
+    "density": {
+      "type": "string",
+      "enum": ["compact", "normal", "relaxed"]
+    },
+    "accentColor": {
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+    },
+    "fontScale": {
+      "type": "number",
+      "minimum": 0.85,
+      "maximum": 1.2
+    },
+    "personalInfo": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "jobTitle": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "linkedin": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "website": {
+          "type": "string",
+          "maxLength": 5000
+        }
+      }
+    },
+    "experienceItem": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "startDate": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "endDate": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "achievements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 5000
+          }
+        }
+      }
+    },
+    "educationItem": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "degree": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "institution": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "startDate": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "endDate": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 5000
+        }
+      }
+    },
+    "languageItem": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "language": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "level": {
+          "type": "string",
+          "maxLength": 5000
+        }
+      }
+    },
+    "certificationItem": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "issuer": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "url": {
+          "type": "string",
+          "format": "uri-reference",
+          "maxLength": 5000
+        }
+      }
+    },
+    "projectItem": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "url": {
+          "type": "string",
+          "format": "uri-reference",
+          "maxLength": 5000
+        },
+        "technologies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 5000
+          }
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "template": {
+          "$ref": "#/$defs/template"
+        },
+        "accent": {
+          "$ref": "#/$defs/accentColor"
+        },
+        "density": {
+          "$ref": "#/$defs/density"
+        },
+        "fontScale": {
+          "$ref": "#/$defs/fontScale"
+        }
+      }
+    }
+  }
+}

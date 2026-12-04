@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moyajosedev.github.io/Curriculum-ATS-Generator/sitemap.xml

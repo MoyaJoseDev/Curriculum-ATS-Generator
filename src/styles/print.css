@@ -1,0 +1,86 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .sheet,
+  .sheet * {
+    visibility: visible;
+  }
+
+  .app-shell,
+  .workspace,
+  .stage,
+  .stage__scroll {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  .topbar,
+  .sidebar,
+  .stage__toolbar,
+  .stage__hint,
+  .stage__empty,
+  .toast,
+  .skip-link {
+    display: none !important;
+  }
+
+  .sheet {
+    width: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    zoom: 1 !important;
+    background: #fff !important;
+  }
+
+  .cv {
+    width: auto !important;
+    min-height: 0 !important;
+    background: #fff !important;
+  }
+
+  .cv a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  .cv [contenteditable='true']:hover,
+  .cv [contenteditable='true']:focus {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .cv [contenteditable='true'].is-empty::before {
+    content: '' !important;
+  }
+
+  .cv-entry,
+  .cv-project,
+  .cv-section__title {
+    break-inside: avoid;
+  }
+
+  .cv-section__title {
+    break-after: avoid;
+  }
+}
